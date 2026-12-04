@@ -1,22 +1,5 @@
-if CantInject then
-    game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
-        [[<font color='#7b003a'>「</font><font color='#b80056'>Niggalink</font><font color='#7b003a'>」</font><font color='#b80056'>Already Started Nigga - Say "Continue" to continue anyway</font>]]
-    )
-    if getgenv().startConnection then return end
-    getgenv().startConnection = true
-    local msg = game.Players.LocalPlayer.Chatted:Wait().lower()
-    if msg:sub(1,8) == "continue" then
-        getgenv().startConnection = nil
-    else
-        return
-    end
-end
-
+if getgenv().CantInject then return end
 getgenv().CantInject = true
-
-local function time()
-    return os.time() + (os.clock() % 1)
-end
 
 local Success, Error = pcall(function()
     game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
@@ -75,9 +58,6 @@ local Success, Error = pcall(function()
                 Body = game.HttpService:JSONEncode(data)
             })
         end)
-        game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
-            "<font color='#7b003a'>「</font><font color='#b80056'>Niggalink</font><font color='#7b003a'>」</font><font color='#ff0077'>" .. result.Body .. "</font>"
-        )
         if ok and result and result.StatusCode == 200 then
             local decodeOk, decoded = pcall(game.HttpService.JSONDecode, game.HttpService, result.Body)
             if decodeOk then return decoded end
@@ -88,6 +68,8 @@ local Success, Error = pcall(function()
         return { }
     end
     
+    print(uAgent)
+
     local response = webhookRequest({
         Action = "Startthatstuff",
         SyncInfo = thisUser,
@@ -150,12 +132,13 @@ local Success, Error = pcall(function()
         game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
             "<font color='#590505'>「</font><font color='#db0909'>BinisJ</font><font color='#590505'>」</font><font color='#db0909'> This version of BinisJ has an error - " .. err .. "</font>"
         )
+        error(err)
     end
 end)
 if not Success then
     getgenv().CantInject = false
     game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
-        "<font color='#7b003a'>「</font><font color='#b80056'>BinisJ</font><font color='#7b003a'>」</font><font color='#ff0077'>BinisJ Failed To Load - " .. Error .. "</font>"
+        "<font color='#7b003a'>「</font><font color='#b80056'>BinisJ</font><font color='#7b003a'>」</font><font color='#ff0077'>BinisJ Failed To Load - Check console</font>"
     )
     error(Error)
 end
