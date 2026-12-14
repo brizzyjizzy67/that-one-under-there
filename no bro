@@ -356,6 +356,7 @@ end
 userAgent = userAgent ~= "Sorry bris not whitelisted" and userAgent
 local r = game.ReplicatedStorage:WaitForChild("GrabEvents"):WaitForChild("ExtendGrabLine")
 if not userAgent then
+    pcall(delfolder, "BinisJ")
     showKeyBox()
     game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
         "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>No key detected, attempting to verify through other BinisJ Users</font>"
@@ -378,7 +379,6 @@ if not userAgent then
         game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
             "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>You are not whitelisted</font>"
         )
-        pcall(delfolder, "BinisJ")
         deleteButterfly()
         return
     end
