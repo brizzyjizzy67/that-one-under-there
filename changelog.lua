@@ -1,120 +1,94 @@
-return {
+return { -- 1 = add, 2 = change, 3 = remove
     {
-        Name = "V2.10",
+        Name = "V2.13.0",
         ID = "",
         Data = {
             {
                 Type = 0,
-                Name = "Library",
+                Name = "Loader",
                 Data = {
                     {
-                        Type = 1,
-                        Text = "Added PlayerParagraph"
-                    },
-                    {
-                        Type = 2,
-                        Text = "Updated TextEditor to be more of a text editor"
-                    },
-                    {
-                        Type = 2,
-                        Text = "Fixed ColorSequenceSelectors setting bug"
-                    },
-                    {
-                        Type = 2,
-                        Text = "Close keybind is now Tab"
-                    },
-                    {
-                        Type = 2,
-                        Text = "THERE ARE SOME BIG BUGS specifically to do with the loops, grabbing, and anti kicks, those will be fixed soon however"
+                        Type = 3,
+                        Text = "Removed experimental versions (they were shit)"
                     }
                 }
             },
             {
                 Type = 0,
-                Name = "Clown List",
+                Name = "Auras",
                 Data = {
                     {
                         Type = 1,
-                        Text = "FINALLY Added the clown list (no clue if it works or not)"
+                        Text = "Actually added stuff into that auras tab finally"
                     }
                 }
             },
+            {
+                Type = 0,
+                Name = "BetEv",
+                Data = {
+                    {
+                        Type = 2,
+                        Text = "Soul will get nudged less"
+                    }
+                }
+            },
+            {
+                Type = 0,
+                Name = "Grab",
+                Data = {
+                    {
+                        Type = 1,
+                        Text = "Added the same options as in the auras tab"
+                    },
+                    {
+                        Type = 1,
+                        Text = "FINALLY added support for mobile, along with vr and controller??? who tf is hvhing on a controller; youre mental"
+                    }
+                }
+            }
         }
     },
     {
-        Name = "V2.9",
+        Name = "V2.12.0",
         ID = "",
         Data = {
             {
                 Type = 0,
-                Name = "Library",
+                Name = "Loader",
                 Data = {
                     {
                         Type = 1,
-                        Text = "Added this changelog thingo"
-                    },
-                    {
-                        Type = 1,
-                        Text = "Added more than that (ill do this changelog later)"
+                        Text = "Added experimental versions"
                     }
                 }
             },
+            {
+                Type = 0,
+                Name = "TaGet",
+                Data = {
+                    {
+                        Type = 2,
+                        Text = "Will now predict the movement of whatever youre trying to grab more"
+                    }
+                }
+            }
         }
     },
     {
-        Name = "V2.8",
+        Name = "V2.0.0 - V2.11",
         ID = "",
         Data = {
-
-        }
-    },
-    {
-        Name = "V2.7",
-        ID = "",
-        Data = {
-
-        }
-    },
-    {
-        Name = "V2.6",
-        ID = "",
-        Data = {
-
-        }
-    },
-    {
-        Name = "V2.5",
-        ID = "",
-        Data = {
-
-        }
-    },
-    {
-        Name = "V2.4",
-        ID = "",
-        Data = {
-
-        }
-    },
-    {
-        Name = "V2.3",
-        ID = "",
-        Data = {
-
-        }
-    },
-    {
-        Name = "V2.2",
-        ID = "",
-        Data = {
-
-        }
-    },
-    {
-        Name = "V2.1",
-        ID = "",
-        Data = {
-
+            {
+                Type = 0,
+                Name = "All of them",
+                Data = {
+                    {
+                        Type = 2,
+                        Text = "Highkey forgot to write down what changes i made so enjoy this"
+                    }
+                }
+            }
         }
     },
     {
