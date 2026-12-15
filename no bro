@@ -471,10 +471,6 @@ local function webhookRequest(Data, url, _me)
             game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
                 "<font color='#9a0000'>「</font><font color='#ff0000'>Niggalink</font><font color='#9a0000'>」</font><font color='#ff0000'>Webhook Request: " .. host .. " failed</font>"
             )
-            errorMsg = errorMsg:gsub("%%(%x%x)", function(hex)
-                return string.char(tonumber(hex, 16))
-            end)
-            LogService:Event(lplr.UserId, "Webhook Request Errored", time(), host .. " - " .. errorMsg, Color3.fromRGB(255, 0, 0))
         end
 
         if result.Body then
@@ -550,11 +546,6 @@ while not response do
             }
             break
         end
-        game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
-            "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>No BinisJ version detected (put an actual key in there)</font>"
-        )
-        userAgent = nil
-        while not userAgent do task.wait() end
     end
     game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
         "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>Attempting to fetch newest source</font>"
@@ -575,7 +566,7 @@ while not response do
         },
     })
     sinceAcc = tick()
-    reqTime = tick() - sinceAcc
+    reqTime = tick() - sinceReq
     fromResponse = true
     if not (response.Accepted and response.BJData and response.Script) then
         response = nil
@@ -591,7 +582,7 @@ end
 BinisEnv:SetKeyBox(false)
 
 game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
-    "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>Your key was accepted, attempting to run...</font>"
+    "<font color='#009a00'>「</font><font color='#00ff00'>BinisJ</font><font color='#009a00'>」</font><font color='#00ff00'>Your key was accepted, attempting to run...</font>"
 )
 
 local file2 = (response and response.BJData) or file
@@ -620,14 +611,15 @@ if compiled then
     BinisEnv.Counted = fromResponse
     BinisEnv.KeyValid = fromResponse
     local suc, err = pcall(compiled)
-    print("BinisJ:Loader - Loader injection to completion in " .. (math.round((tick() - startTime) * 100000) / 100) .. "ms")
-    print("BinisJ:Loader - Download completed in " .. (math.round((reqTime) * 100000) / 100) .. "ms")
-    print("BinisJ:Loader - Compiled and ran in " .. (math.round((tick() - sinceAcc) * 100000) / 100) .. "ms")
+    local now = tick()
+    print(string.format("BinisJ:Loader - Loader injection to completion in %.2fms", (now - startTime) * 1000))
+    print(string.format("BinisJ:Loader - Download completed in %.2fms", reqTime * 1000))
+    print(string.format("BinisJ:Loader - Compiled and ran in %.2fms", (now - sinceAcc) * 1000))
     if not (suc and err) then
         pcall(delfile, "BinisJ/SavedData.bin")
         pcall(delfile, "BinisJ/BinisJ.lua")
         game.TextChatService.TextChannels.RBXSystem:DisplaySystemMessage(
-            "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>Your BinisJ didn't launch correctly (it's going to have to reinstall)</font>"
+            "<font color='#9a0000'>「</font><font color='#ff0000'>BinisJ</font><font color='#9a0000'>」</font><font color='#ff0000'>Your BinisJ didn't launch correctly (it's going to have to reinstall)\n" .. (err or "") .. "</font>"
         )
         if suc then return end
         error(err)
